@@ -27,15 +27,17 @@ const LANGUAGE_LABELS = {
 };
 
 function normalizeUnits(value) {
-  const units = String(value || '').trim().toLowerCase();
+  if (typeof value !== 'string') return null;
+  const units = value.trim().toLowerCase();
   if (units === 'metric' || units === 'c' || units === 'celsius') return 'celsius';
   if (units === 'imperial' || units === 'f' || units === 'fahrenheit') return 'fahrenheit';
   return null;
 }
 
 function normalizeLanguage(value) {
-  const language = String(value || '').trim().toLowerCase();
-  return LANGUAGE_ALIASES[language] || null;
+  if (typeof value !== 'string') return null;
+  const language = value.trim().normalize('NFC').toLowerCase();
+  return Object.hasOwn(LANGUAGE_ALIASES, language) ? LANGUAGE_ALIASES[language] : null;
 }
 
 function validateSettingsPatch(body) {
